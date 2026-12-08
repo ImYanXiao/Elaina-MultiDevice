@@ -1,24 +1,10 @@
-// Rewritten by RexxHayanasi
 
-/* =============== Thanks to ===========*/
-/*
-+ Xnuvers007
-+ ImYanXiao
-+ RexxHayanasi
-+ Api Developer 
-+ Pengguna Elaina - Multi Device 
-*/
-
-/*[!] Jangan Lupa Ganti Bagian global.config.owner
-dan tambahkan nomer bot di global.config.pairingNumber
-*/
 
 import { watchFile, unwatchFile } from 'fs'
 import chalk from 'chalk'
 import { fileURLToPath } from 'url'
 import moment from 'moment-timezone'
 
-/*============= WAKTU =============*/
 let wibh = moment.tz('Asia/Jakarta').format('HH')
 let wibm = moment.tz('Asia/Jakarta').format('mm')
 let wibs = moment.tz('Asia/Jakarta').format('ss')
@@ -44,37 +30,29 @@ global.ucapan = function() {
 }
 
 global.config = {
-  /*============== INFO AUTO UPDATE GITHUB ==============*/
-    cekupdate: false, // ganti true auto update ketika restart
-    /*============== INFO LINK ==============*/
+    cekupdate: false,                                         
     instagram: 'https://instagram.com/',
     github: 'https://github.com/',
     group: 'https://chat.whatsapp.com/',
     website: 'https://Elaina-MultiDevice.vercel.app/',
 
-    /*============== PAYMENT ==============*/
     dana: '',
     ovo: '',
     gopay: '',
     pulsa: '',
 
-    /*============== STAFF ==============*/
     owner: [
-[ '6285924647929', 'RexxHayanasi', true ] // Ganti Nomer Lu Sama Nama Lu
+[ '6285924647929', 'RexxHayanasi', true ]                               
 ],
-    /*============== MAINTENANCE REPORT =========*/
    developer: [
      [ '6285924647929', 'RexxHayanasi', true ]
      ],
   
-    /*============== BOT ==============*/
     namebot: "Elaina - MultiDevice",
     
-    /*============== PAIRING ==============*/
-    pairingNumber: "-", // Nomor Bot yang mau di pairing
-    pairingAuth: true, // False kalau mau via QR Code [ Ga disaranin Jadiin False ]
+    pairingNumber: "-",                                 
+    pairingAuth: true,                                                             
 
-    /*============== TEXT ==============*/
     watermark: 'Elaina - MultiDevice',
     author: 'ImYanXiao',
     loading: 'Silahkan ditunggu...',
@@ -84,24 +62,21 @@ global.config = {
     stickauth: 'Elaina-BOT',
 }
 
-/*============== WATERMARK ==============*/
-global.wm = '                「 Elaina 𝙱𝙾𝚃 汉  」' // wm1
-global.wm2 = '꒷︶꒷꒥꒷ ‧₊˚ ꒰ฅ˘ᴇʟᴀɪɴᴀ˘ฅ ꒱ ‧₊˚꒷︶꒷꒥꒷' // wm2
-global.wm3 = '• Elaina ᴍᴜʟᴛɪᴅᴇᴠɪᴄᴇ' // wm3
-global.namedoc = 'Elaina' // nama document
+global.wm = '                「 Elaina 𝙱𝙾𝚃 汉  」'       
+global.wm2 = '꒷︶꒷꒥꒷ ‧₊˚ ꒰ฅ˘ᴇʟᴀɪɴᴀ˘ฅ ꒱ ‧₊˚꒷︶꒷꒥꒷'       
+global.wm3 = '• Elaina ᴍᴜʟᴛɪᴅᴇᴠɪᴄᴇ'       
+global.namedoc = 'Elaina'                 
 global.titlebot = '🎋 ┊ sɪᴍᴘʟᴇ ᴡʜᴀᴛsᴀᴘᴘ ʙᴏᴛ'
 global.botdate = `• ᴅᴀʏ's: ${week} ${date}`
 global.bottime = `ᴛɪᴍᴇ: ${wktuwib}`
 global.author = global.wm
 global.versielaina = '1.0.0'
 
-/*============== THUMB ==============*/
 global.elaina = 'https://telegra.ph/file/ccfab120681cd8bff3245.jpg'
 
-/*============== LOGO ==============*/
-global.thumb = 'https://telegra.ph/file/cce9ab4551f7150f1970d.jpg' // thumbnail
+global.thumb = 'https://telegra.ph/file/cce9ab4551f7150f1970d.jpg'             
 global.thumb2 = 'https://telegra.ph/file/26b515d170f1e599f78a7.jpg'
-global.thumbbc = 'https://telegra.ph/file/05f874dc87f7e27fa8127.jpg' // broadcast
+global.thumbbc = 'https://telegra.ph/file/05f874dc87f7e27fa8127.jpg'             
 global.giflogo = 'https://telegra.ph/file/a46ab7fa39338b1f54d5a.mp4'
 global.thumblvlup = 'https://telegra.ph/file/a3e66e0fa840b08236c75.jpg'
 global.hwaifu = [
@@ -127,7 +102,6 @@ global.loading = (m, conn, back = false) => {
     }
 }
 
-/*============== EMOJI ==============*/
 global.rpg = {
     emoticon(string) {
         string = string.toLowerCase()
@@ -218,9 +192,6 @@ global.rpg = {
     }
 }
 
-
-
-//------ JANGAN DIUBAH -----
 let file = fileURLToPath(import.meta.url)
 watchFile(file, () => {
     unwatchFile(file)

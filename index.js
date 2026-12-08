@@ -8,7 +8,6 @@ import yargs from 'yargs'
 import './config.js'
 import checkUpdate from './lib/system.js'
 
-
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const { say } = cfonts
 const rl = createInterface({
@@ -16,9 +15,6 @@ const rl = createInterface({
     output: process.stdout
 })
 
-/**
- * Fungsi update
- */
 async function runUpdater() {
     if (!global.config?.cekupdate) return
     
@@ -30,9 +26,6 @@ async function runUpdater() {
     }
 }
 
-/**
- * UI
- */
 function displayHeader() {
     say(global.config.namebot || 'BOT', {
         font: 'pallet',
@@ -48,9 +41,6 @@ function displayHeader() {
 
 let isRunning = false
 
-/**
- * Fungsi Utama Bot
- */
 async function start(file) {
     if (isRunning) return
     isRunning = true
@@ -66,7 +56,6 @@ async function start(file) {
 
     const p = fork()
 
-    // Event Handling
     p.on('message', data => {
         console.log(`[SYSTEM] Received: ${data}`)
         switch (data) {
@@ -99,7 +88,6 @@ async function start(file) {
         })
     }
 }
-
 
 displayHeader()
 runUpdater().then(() => start('main.js'))

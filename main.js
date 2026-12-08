@@ -35,6 +35,10 @@ const {
 const { CONNECTING } = ws;
 const { chain } = lodash;
 const PORT = process.env.PORT || process.env.SERVER_PORT || 3000;
+const hasKnownPhonePrefix = (number) => {
+    const prefixes = Object.keys(PHONENUMBER_MCC || {})
+    return prefixes.length === 0 || prefixes.some(v => number.startsWith(v))
+}
 
 protoType();
 serialize();
@@ -111,13 +115,13 @@ const connectionOptions = {
 global.conn = makeWASocket(connectionOptions)
 conn.isInit = false
 
-if (global.config.pairingAuth && !conn.authState.creds.registered) {
+if (global.config.pairingAuth && !state.creds.registered) {
 
     let phoneNumber
     if (!!global.config.pairingNumber) {
         phoneNumber = global.config.pairingNumber.replace(/[^0-9]/g, '')
 
-        if (!Object.keys(PHONENUMBER_MCC).some(v => phoneNumber.startsWith(v))) {
+        if (!hasKnownPhonePrefix(phoneNumber)) {
             console.log(chalk.bgBlack(chalk.redBright("Start with your country's WhatsApp code in config.js, Example : 62xxx")))
             process.exit(0)
         }
@@ -125,7 +129,7 @@ if (global.config.pairingAuth && !conn.authState.creds.registered) {
         phoneNumber = await question(chalk.bgBlack(chalk.greenBright(`Please type your WhatsApp number in config.js : `)))
         phoneNumber = phoneNumber.replace(/[^0-9]/g, '')
 
-        if (!Object.keys(PHONENUMBER_MCC).some(v => phoneNumber.startsWith(v))) {
+        if (!hasKnownPhonePrefix(phoneNumber)) {
             console.log(chalk.bgBlack(chalk.redBright("Start with your country's WhatsApp code in config.js Example : 62xxx")))
 
             phoneNumber = await question(chalk.bgBlack(chalk.greenBright(`Please type your WhatsApp number in config.js `)))
@@ -218,7 +222,6 @@ if (connection == 'close') {
     if (global.db.data == null) await global.loadDatabase()
 }
 
-
 process.on('uncaughtException', console.error)
 
 let isInit = true
@@ -268,7 +271,7 @@ isInit = false
 return true
 }
 
-const pluginFolder = global.__dirname(join(__dirname, './plugins/index'))
+const pluginFolder = global.__dirname(join(__dirname, './plugins'))
 const pluginFilter = filename => /\.js$/.test(filename)
 global.plugins = {}
 
@@ -292,10 +295,8 @@ filesInit().then(_ => console.log(Object.keys(global.plugins))).catch(console.er
 
 global.reload = async (_ev, filename) => {
     if (pluginFilter(filename)) {
-        // Path lengkap file yang berubah
         let dir = global.__filename(join(pluginFolder, filename), true)
         
-        // Cek apakah file masih ada (bukan dihapus)
         if (filename in global.plugins) {
             if (existsSync(dir)) conn.logger.info(`re - require plugin '${filename}'`)
             else {

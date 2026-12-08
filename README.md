@@ -95,7 +95,7 @@ npm update
 ▶️ Menjalankan Bot
 
 ```bash
-node start
+node index.js
 ```
 
 Scan QR dan bot siap digunakan.
@@ -105,7 +105,7 @@ Scan QR dan bot siap digunakan.
 
 ⚙️ Custom Message Display (Interactive UI)
 ```javascript
-let { proto, generateWAMessageFromContent } = require('baileys')
+let { proto, generateWAMessageFromContent } = await import('baileys')
 
 let msg = generateWAMessageFromContent(m.chat, {
  viewOnceMessage: {

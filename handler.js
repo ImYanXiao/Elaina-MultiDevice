@@ -10,7 +10,7 @@ import moment from 'moment-timezone'
 import canvafy from "canvafy"
 const printMessage = (await import('./lib/print.js')).default
 
-const { proto } = (await import('baileys')).default
+const { proto } = await import('baileys')
 const isNumber = x => typeof x === 'number' && !isNaN(x)
 const isBoolean = (x) => typeof x === "boolean" && Boolean(x);
 const delay = ms => isNumber(ms) && new Promise(resolve => setTimeout(function () {
@@ -1220,12 +1220,10 @@ export async function participantsUpdate( { id, participants, action }) {
                 text = chat.sWelcome || this.welcome || conn.welcome || 'Welcome, @user'
                 text = text.replace('@subject', await this.getName(id)).replace('@desc', groupMetadata.desc?.toString() || 'unknow').replace('@user', "@" + user.split("@")[0])
 
-                // ===== tambahan: cek metadata agar pakai jid bukan lid =====
                 let p = groupMetadata?.participants?.find(x => x.id === user || x.lid === user || x.jid === user)
                 let realJid = p?.jid || user
                 text = (chat.sWelcome || this.welcome || conn.welcome || 'Welcome, @user')
                 text = text.replace('@subject', await this.getName(id)).replace('@desc', groupMetadata.desc?.toString() || 'unknow').replace('@user', "@" + realJid.split("@")[0])
-                // ==========================================================
 
                 this.adReply(id, text.trim(), "W E L C O M E  U S E R", global.config.watermark, img, global.config.website, false, true, false, { smlcap: false })
             }
@@ -1241,12 +1239,10 @@ export async function participantsUpdate( { id, participants, action }) {
                 text = chat.sBye || this.bye || conn.bye || 'Bye @user'
                 text = text.replace('@subject', await this.getName(id)).replace('@desc', groupMetadata.desc?.toString() || 'unknow').replace('@user', "@" + user.split("@")[0])
 
-                // ===== tambahan: cek metadata agar pakai jid bukan lid =====
                 let p = groupMetadata?.participants?.find(x => x.id === user || x.lid === user || x.jid === user)
                 let realJid = p?.jid || user
                 text = (chat.sBye || this.bye || conn.bye || 'Bye @user')
                 text = text.replace('@subject', await this.getName(id)).replace('@desc', groupMetadata.desc?.toString() || 'unknow').replace('@user', "@" + realJid.split("@")[0])
-                // ==========================================================
 
                 this.adReply(id, text.trim(), "S A Y O N A R A  U S E R", global.config.watermark, img, global.config.website, false, true, false, { smlcap: false })
             }
@@ -1258,7 +1254,6 @@ export async function participantsUpdate( { id, participants, action }) {
             if (!text) text = (chat.sDemote || this.sdemote || conn.sdemote || '@user ```is no longer Admin```')
             text = text.replace('@user', '@' + participants[0].split('@')[0])
 
-            // ===== tambahan: cek metadata agar pakai jid bukan lid =====
             ;(async () => {
                 let groupMetadataPD = await this.groupMetadata(id).catch(() => (conn.chats[id] || {}).metadata) || {}
                 let p0 = groupMetadataPD?.participants?.find(x => x.id === participants[0] || x.lid === participants[0] || x.jid === participants[0])
@@ -1267,7 +1262,6 @@ export async function participantsUpdate( { id, participants, action }) {
                 if (chat.detect)
                     this.reply(id, text, false)
             })()
-            // ==========================================================
             break
     }
 }
